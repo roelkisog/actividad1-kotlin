@@ -1,75 +1,75 @@
-# Mi Aplicación Android
+# Mi Aplicación KMM (Kotlin Multiplatform Mobile)
 
-Esta es una aplicación Android nativa desarrollada con Kotlin que muestra una navegación básica entre tres pantallas y manejo de formularios.
+Esta es una aplicación multiplataforma desarrollada con Kotlin Multiplatform Mobile que funciona tanto en Android como en iOS.
 
 ## Características
 
-- Pantalla principal con logo y navegación
-- Pantalla de presentación con información personal
-- Formulario de contacto con validaciones
-- Diseño moderno usando ConstraintLayout
-- Estilos y colores personalizados
-- Navegación entre Activities usando Intents
-
-## Requisitos
-
-- Android Studio Arctic Fox o superior
-- SDK mínimo: API 24 (Android 7.0)
-- Kotlin 1.8.0 o superior
-
-## Instalación
-
-1. Clonar el repositorio
-2. Abrir el proyecto en Android Studio
-3. Sincronizar el proyecto con Gradle
-4. Ejecutar la aplicación en un emulador o dispositivo físico
+- Código compartido entre Android e iOS
+- Interfaces nativas para cada plataforma
+- Validaciones de formulario compartidas
+- Modelo de datos común
 
 ## Estructura del Proyecto
 
 ```
-app/
-├── src/
-│   ├── main/
-│   │   ├── java/com/example/miapp/
-│   │   │   ├── MainActivity.kt
-│   │   │   ├── PresentationActivity.kt
-│   │   │   └── FormActivity.kt
-│   │   ├── res/
-│   │   │   ├── layout/
-│   │   │   │   ├── activity_main.xml
-│   │   │   │   ├── activity_presentation.xml
-│   │   │   │   └── activity_form.xml
-│   │   │   ├── values/
-│   │   │   │   ├── colors.xml
-│   │   │   │   └── styles.xml
-│   │   │   └── drawable/
-│   │   │       └── ic_logo.xml
-│   │   └── AndroidManifest.xml
-└── build.gradle
+MiAppKMM/
+├── shared/                 # Módulo compartido entre Android e iOS
+│   ├── src/
+│   │   ├── commonMain/    # Código común para ambas plataformas
+│   │   │   ├── model/     # Modelos de datos
+│   │   │   └── validation/# Lógica de validación
+│   │   ├── androidMain/   # Código específico para Android
+│   │   └── iosMain/       # Código específico para iOS
+│   └── build.gradle.kts   # Configuración del módulo compartido
+├── androidApp/            # Aplicación Android
+│   ├── src/
+│   │   └── main/
+│   │       ├── java/     # Código específico de Android
+│   │       └── res/      # Recursos de Android
+│   └── build.gradle.kts
+├── iosApp/               # Aplicación iOS
+│   ├── iosApp/
+│   │   ├── ContentView.swift
+│   │   └── iOSApp.swift
+│   └── iosApp.xcodeproj
+└── build.gradle.kts      # Configuración principal del proyecto
 ```
 
-## Validaciones Implementadas
+## Requisitos
 
-1. Nombre:
-   - Campo requerido
-   - No puede estar vacío
+### Android
+- Android Studio Arctic Fox o superior
+- SDK mínimo: API 24 (Android 7.0)
+- Kotlin 1.8.0 o superior
 
-2. Email:
-   - Campo requerido
-   - Debe tener formato válido de email
-   - Se utiliza Patterns.EMAIL_ADDRESS para la validación
+### iOS
+- Xcode 13 o superior
+- iOS 14 o superior
+- macOS para desarrollo iOS
 
-3. Mensaje:
-   - Campo requerido
-   - No puede estar vacío
+## Instalación
 
-## Capturas de Pantalla
+### Android
+1. Abrir el proyecto en Android Studio
+2. Sincronizar el proyecto con Gradle
+3. Ejecutar la aplicación en un emulador o dispositivo Android
 
-[Aquí se incluirían las capturas de pantalla de cada Activity]
+### iOS
+1. Abrir iosApp/iosApp.xcodeproj en Xcode
+2. Seleccionar un simulador o dispositivo iOS
+3. Ejecutar la aplicación
 
-## Funcionalidades Adicionales
+## Código Compartido
 
-- Uso de ViewBinding para una referencia más segura a las vistas
-- Implementación de Material Design Components
-- Manejo de estados y validaciones en tiempo real
-- Retroalimentación visual mediante Toast y TextView
+El módulo 'shared' contiene:
+- Modelos de datos (UserInfo, ContactForm)
+- Lógica de validación de formularios
+- Utilidades comunes
+
+## Próximos Pasos
+
+Para completar la aplicación:
+1. Implementar las interfaces de usuario nativas en Android
+2. Implementar las interfaces de usuario nativas en iOS
+3. Conectar las interfaces con el código compartido
+4. Agregar tests unitarios en el módulo compartido
